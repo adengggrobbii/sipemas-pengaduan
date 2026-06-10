@@ -3,7 +3,7 @@ import axios from "axios";
 // Deteksi URL backend secara otomatis (Lokal vs Production)
 const BACKEND_URL = import.meta.env.DEV
   ? "/api"
-  : "https://sipemas-pengaduan.vercel.app/"; // <-- Ganti dengan URL backend Anda setelah dideploy di Render
+  : "https://sipemas-pengaduan.vercel.app/api"; // <-- Ganti dengan URL backend Anda setelah dideploy di Render
 
 const API = axios.create({ baseURL: BACKEND_URL });
 
