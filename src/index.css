@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ── CUSTOM SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #93c5fd;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* ── BASE BODY BACKGROUND ───────────────────────────────────── */
+body {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 40%, #f0fdf4 100%);
+  min-height: 100vh;
+}
+
+/* ── SOFT CARD ──────────────────────────────────────────────── */
+.soft-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(219, 234, 254, 0.8);
+  box-shadow: 0 2px 20px rgba(59, 130, 246, 0.07), 0 1px 4px rgba(0,0,0,0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.soft-card:hover {
+  border-color: rgba(147, 197, 253, 0.9);
+  box-shadow: 0 8px 30px rgba(59, 130, 246, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+/* ── STATUS BADGE COLORS ────────────────────────────────────── */
+.badge-submitted {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+.badge-processing {
+  background: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fed7aa;
+}
+.badge-done {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+.badge-rejected {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+/* ── URGENCY COLORS ─────────────────────────────────────────── */
+.urgency-high {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.urgency-medium {
+  background: #fffbeb;
+  color: #d97706;
+  border: 1px solid #fde68a;
+}
+.urgency-low {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── CATEGORY ACCENT STRIPE ─────────────────────────────────── */
+.stripe-infra    { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+.stripe-clean    { background: linear-gradient(90deg, #10b981, #06b6d4); }
+.stripe-security { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.stripe-health   { background: linear-gradient(90deg, #ec4899, #f43f5e); }
+.stripe-edu      { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.stripe-other    { background: linear-gradient(90deg, #6b7280, #9ca3af); }
+
+/* ── FADE IN ANIMATION ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* ── STAT CARD GLOW ─────────────────────────────────────────── */
+@keyframes subtleGlow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(59,130,246,0.08); }
+  50%       { box-shadow: 0 4px 30px rgba(59,130,246,0.18); }
+}
+.stat-glow {
+  animation: subtleGlow 3s ease-in-out infinite;
+}
+
+/* ── FLOAT ANIMATION ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── TIMELINE CONNECTOR ─────────────────────────────────────── */
+.timeline-line::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #bfdbfe, #e2e8f0);
+}
+
+/* ── FORM INPUT FOCUS ───────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  color: #1e293b;
+  transition: all 0.2s ease;
+  outline: none;
+}
+.form-input:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+/* ── SELECT INPUT ───────────────────────────────────────────── */
+select.form-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ── PRIMARY BUTTON ─────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+  transform: translateY(-1px);
+}
+
+/* ── SECONDARY BUTTON ───────────────────────────────────────── */
+.btn-secondary {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+/* ── HERO GRADIENT BACKGROUND ───────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0891b2 100%);
+}
+
+/* ── SUCCESS NOTIFICATION ───────────────────────────────────── */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.notification-slide {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+/* ── PATTERN DOTS ───────────────────────────────────────────── */
+.pattern-dots {
+  background-image: radial-gradient(rgba(59,130,246,0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ── GLASS HERO CARD ─────────────────────────────────────────── */
+.glass-hero {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+}
