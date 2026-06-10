@@ -41,9 +41,12 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("✅ MongoDB terhubung");
-    app.listen(PORT, () => console.log(`🚀 Server berjalan di http://localhost:${PORT}`));
+    if (process.env.NODE_ENV !== "production") {
+      app.listen(PORT, () => console.log(`🚀 Server berjalan di http://localhost:${PORT}`));
+    }
   })
   .catch((err) => {
     console.error("❌ Gagal koneksi MongoDB:", err.message);
-    process.exit(1);
   });
+
+module.exports = app;
